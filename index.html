@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018">
+<title>Клуб любителей игр</title>
+<style>
+:root{--bg:#111018;--panel:#1b1924;--ink:#f4efff;--muted:#aaa3b8;--pink:#ff527c;--violet:#a78bfa;--line:#393344}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34233c 0,#17141f 42%,#0d0c12 100%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+#app{width:min(900px,100%);min-height:min(760px,94dvh);display:flex;flex-direction:column;background:#15131dcc;border:1px solid #ffffff18;border-radius:22px;overflow:hidden;box-shadow:0 24px 90px #0009}
+header{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.04em}.chapter{color:var(--muted);font-size:13px}
+main{padding:clamp(18px,4vw,36px);display:flex;flex:1;flex-direction:column;gap:18px}
+.screen{display:flex;flex:1;flex-direction:column;gap:18px}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.05;margin:0;letter-spacing:-.04em}h2{font-size:24px;margin:0}p{margin:0;color:#e1dbea}
+.kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800}
+.sub{color:var(--muted);max-width:600px}
+input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:#0f0d15;color:white;font:inherit;outline:none}input:focus{border-color:var(--violet)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#262231;color:var(--ink);padding:13px 17px;border-radius:12px;transition:.15s}
+button:hover{border-color:var(--violet);transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#a34d82,#7453ba);border:0;font-weight:750}button:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:grid;gap:10px;margin-top:auto}.actions button{text-align:left}
+.hero{min-height:260px;display:grid;place-items:center;border:1px solid #ffffff12;border-radius:18px;background:radial-gradient(circle at 50% 40%,#49314c,#211b2b 55%,#17141f);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%}.hero:after{width:320px;height:320px}
+.logo{font-size:clamp(60px,15vw,110px);filter:drop-shadow(0 10px 25px #0008);z-index:1}
+.portrait{height:230px;border-radius:16px;background:linear-gradient(135deg,#282234,#17141f);display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid #ffffff12;position:relative;overflow:hidden}
+.avatar{width:104px;height:142px;border-radius:48% 48% 20% 20%;background:var(--hair,#64c7ee);position:relative;box-shadow:inset 0 -28px 0 #17141f}
+.avatar:before{content:"";position:absolute;top:38px;left:23px;width:58px;height:12px;border-radius:50%;background:#f8f4f5;box-shadow:0 26px 0 -1px #f8f4f5}
+.avatar:after{content:"";position:absolute;top:67px;left:40px;width:24px;height:7px;background:#18131b;border-radius:8px}
+.avatar.danya{--hair:#48bfe8}.avatar.mira{--hair:#dc8b9e}.avatar.anya{--hair:#b98555}.avatar.polya{--hair:#ff4d57}
+.person-name{font-size:20px;font-weight:800}.tag{font-size:12px;color:var(--muted)}
+.dialogue{background:#211e2b;border:1px solid #ffffff16;border-radius:16px;padding:20px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.speaker{font-weight:800;color:#d9a7ff}.text{font-size:17px;white-space:pre-line}
+footer{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.hidden{display:none!important}.note{font-size:12px;color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){body{padding:0}#app{min-height:100dvh;border-radius:0;border:0}header{padding-top:max(15px,env(safe-area-inset-top))}main{padding:20px 16px}.hero{min-height:220px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand">✦ КЛУБ ЛЮБИТЕЛЕЙ ИГР</div><div class="chapter" id="chapter">НОВАЯ ИСТОРИЯ</div></header>
+<main>
+<section class="screen" id="intro">
+<div class="kicker">Визуальная новелла · Пролог</div>
+<div class="hero"><div class="logo">🎮</div></div>
+<h1>Клуб любителей игр</h1>
+<p class="sub">Обычный клуб. Необычные знакомства. И решения, последствия которых окажутся серьёзнее, чем кажется.</p>
+<label for="playerName">Как зовут главного героя?</label>
+<input id="playerName" maxlength="18" placeholder="Введи имя..." autocomplete="off">
+<div class="row"><button class="primary" id="begin">Начать историю →</button></div>
+<p class="note">Имя и выборы сохраняются только в текущем прохождении.</p>
+</section>
+<section class="screen hidden" id="story">
+<div class="kicker" id="sceneKicker">Глава 1</div>
+<div class="portrait"><div class="avatar" id="avatar"></div><div><div class="person-name" id="person">Рассказчик</div><div class="tag" id="tag">Клуб любителей игр</div></div></div>
+<div class="dialogue"><div class="speaker" id="speaker">Рассказчик</div><div class="text" id="line"></div></div>
+<div class="actions" id="choices"></div>
+</section>
+<section class="screen hidden" id="ending">
+<div class="kicker">Конец демоверсии</div><h1>Продолжение следует…</h1>
+<p class="sub" id="endingText"></p>
+<div class="row"><button class="primary" id="again">Начать заново</button></div>
+</section>
+</main>
+<footer><span>ДЕМО · ВЕРСИЯ 0.1</span><span id="saveStatus">Прохождение не начато</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let state={name:"",danya:false,mira:false,chapter:1};
+const scenes=[
+{chapter:1,who:"Рассказчик",tag:"Первый день",avatar:"",line:()=> "Первый день в новом клубе. На двери висит выцветшая табличка: «Клуб любителей игр». Из комнаты доносятся голоса.",choices:[["Войти и поздороваться",1],["Сначала осмотреться",2]]},
+{chapter:1,who:"Даня",tag:"Голубые волосы · соперник",avatar:"danya",line:()=> "О, новенький? Я Даня. Тут все друг друга знают. Только не думай, что можешь сразу стать главным.",choices:[["Ответить дружелюбно",3],["Сказать, что не собираешься с ним соревноваться",4]]},
+{chapter:1,who:"Аня",tag:"Бакудере",avatar:"anya",line:()=> "Привет! Ты, наверное, новенький? Я Аня. Не стой в дверях, проходи!",choices:[["Познакомиться с Аней",5],["Пойти к остальным",6]]},
+{chapter:1,who:"Даня",tag:"Голубые волосы · соперник",avatar:"danya",line:()=> "Ладно, посмотрим, как ты тут освоишься. Только не мешай мне.",choices:[["Предложить сыграть вместе",7],["Закончить разговор",6]]},
+{chapter:1,who:"Рассказчик",tag:"Первое впечатление",avatar:"",line:()=> "Даня усмехается и отворачивается. Кажется, отношения с ним ещё могут измениться.",choices:[["Продолжить",6]]},
+{chapter:1,who:"Аня",tag:"Бакудере",avatar:"anya",line:()=> "Я тут часто бываю. Если что, обращайся! Только не думай, что я буду за тобой бегать!",choices:[["Поблагодарить её",6],["Подшутить в ответ",6]]},
+{chapter:1,who:"Мира",tag:"Цундере",avatar:"mira",line:()=> "Ты новенький? Я Мира. И нет, я вовсе не ждала, когда кто-нибудь придёт. Просто тут свободное место.",choices:[["Сесть рядом с Мирой",8],["Оставить её в покое",9]]},
+{chapter:1,who:"Рассказчик",tag:"Небольшой союз",avatar:"",line:()=> "Даня нехотя соглашается. Вы проводите немного времени за игрой. Между вами появляется дружеское доверие.",choices:[["День заканчивается",10]]},
+{chapter:1,who:"Мира",tag:"Цундере",avatar:"mira",line:()=> "Мира отворачивается, но всё же начинает разговор. Похоже, ей приятно твоё внимание.",choices:[["Продолжить общение с Мирой",11]]},
+{chapter:1,who:"Поля",tag:"Любит быть в центре внимания",avatar:"polya",line:()=> "А вот и я! Вы же без меня тут ничего интересного не обсуждали? Поля появляется так, будто ждала своего выхода на сцену.",choices:[["Поддержать разговор с Полей",12],["Перевести тему на игры",10]]},
+{chapter:1,who:"Рассказчик",tag:"Конец первого дня",avatar:"",line:()=> "Клуб постепенно пустеет. Завтра всё продолжится — и некоторые знакомства станут важнее, чем ты думаешь.",choices:[["Перейти ко второй главе",13]]},
+{chapter:1,who:"Рассказчик",tag:"Отношения с Мирой",avatar:"",line:()=> "Ты задерживаешься с Мирой. Она делает вид, что ей всё равно, но запоминает этот вечер.",choices:[["Вернуться к клубу",10]]},
+{chapter:1,who:"Поля",tag:"В центре внимания",avatar:"polya",line:()=> "Вот! Хоть кто-то умеет слушать. Поля явно довольна собой.",choices:[["Закончить первый день",10]]},
+{chapter:2,who:"Рассказчик",tag:"Глава 2 · Перемены",avatar:"",line:()=> "На следующий день клуб встречает тебя шумом и спорами. Даня предлагает Ане проводить его через дорогу после встречи.",choices:[["Пойти вместе с ними",14],["Остаться в клубе",15]]},
+{chapter:2,who:"Аня",tag:"После происшествия",avatar:"anya",line:()=> "После дорожного происшествия Аня возвращается в клуб на костылях. Она старается держаться бодро, хотя ей явно нужна поддержка.",choices:[["Помочь Ане устроиться",16],["Дать ей отдохнуть",17]]},
+{chapter:2,who:"Даня",tag:"Последний разговор",avatar:"danya",line:()=> "Даня машет тебе рукой и уходит. Позже становится известно, что он погиб в ДТП. В клубе впервые становится по-настоящему тихо.",choices:[["Принять случившееся",18]]},
+{chapter:2,who:"Аня",tag:"На костылях",avatar:"anya",line:()=> "Спасибо… Я справлюсь. Просто пока непривычно. Даня всегда умел попадать в неприятности.",choices:[["Поговорить с ней",18]]},
+{chapter:2,who:"Рассказчик",tag:"Тяжёлый день",avatar:"",line:()=> "Ты решаешь не давить на Аню. В клубе все переживают случившееся по-своему.",choices:[["Продолжить",18]]},
+{chapter:2,who:"Рассказчик",tag:"После трагедии",avatar:"",line:()=> "После гибели Дани отношения в клубе меняются. Поля избегает разговоров, а Мира всё чаще остаётся одна.",choices:[["Перейти к третьей главе",19]]},
+{chapter:3,who:"Рассказчик",tag:"Глава 3 · Последствия",avatar:"",line:()=> state.mira?"Ты продолжал общаться с Мирой. Она встречает тебя у клуба и впервые говорит без привычной колкости. Её ветка продолжается.":"Ты почти не уделял Мире внимания. К третьей главе она не выдерживает одиночества и погибает. Новость потрясает клуб.",choices:[["Продолжить",20]]},
+{chapter:3,who:"Рассказчик",tag:"История продолжается",avatar:"",line:()=> "Это конец первой демоверсии. В следующих обновлениях появятся новые сцены, выборы, иллюстрации и продолжение веток персонажей.",choices:[["Посмотреть итог",21]]},
+{chapter:3,who:"Рассказчик",tag:"Итоги выборов",avatar:"",line:()=> "Твоё прохождение: "+(state.danya?"ты сохранил дружеские отношения с Даней. ":"ты не сблизился с Даней. ")+(state.mira?"ты уделял внимание Мире. ":"ты не выбрал ветку Миры. ")+"История будет развиваться в зависимости от этих решений.",choices:[["Завершить демоверсию",22]]}
+];
+function showScene(i){if(i===22){$("story").classList.add("hidden");$("ending").classList.remove("hidden");$("endingText").textContent="Спасибо за прохождение, "+state.name+"! "+(state.danya?"Дружба с Даней повлияла на судьбы клуба. ":"")+(state.mira?"Мира получила поддержку.":"Твоя история оставила открытые вопросы.");return}
+const s=scenes[i];if(!s){showScene(22);return}state.chapter=s.chapter;$("chapter").textContent="ГЛАВА "+s.chapter;$("sceneKicker").textContent="Глава "+s.chapter+" · "+s.tag;$("speaker").textContent=s.who;$("person").textContent=s.who;$("tag").textContent=s.tag;$("line").textContent=s.line();$("avatar").className="avatar "+s.avatar;$("choices").innerHTML="";
+s.choices.forEach(([label,next])=>{let b=document.createElement("button");b.textContent=label+" →";b.onclick=()=>{if(i===1&&next===3)state.danya=true;if(i===6&&next===8)state.mira=true;if(i===13&&next===14){}showScene(next)};$("choices").appendChild(b)});$("saveStatus").textContent="Глава "+s.chapter+" · "+state.name}
+$("begin").onclick=()=>{state.name=$("playerName").value.trim()||"Игрок";$("intro").classList.add("hidden");$("story").classList.remove("hidden");showScene(0)};
+$("again").onclick=()=>location.reload();
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")$("begin").click()});
+</script>
+</body></html>
